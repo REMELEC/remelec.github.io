@@ -1,0 +1,46 @@
+---
+title: "The project"
+description: "What problem REMELEC addresses and what it proposes."
+---
+
+## Motivation
+
+Analog electronics lab sessions need a bench, instruments, a timetable and staff. Remote laboratories let students build and measure real circuits from a browser, at any time, and let a university share its equipment with others.
+
+The reference in the field is **VISIR** (*Virtual Instrument Systems in Reality*), developed at the Blekinge Institute of Technology and deployed at many universities, several of them in Spain. It is still the most widely used remote electronics laboratory, but it has hardly evolved since 2017. The most recent analysis of its limitations (Jacob et al., *Laboratories* 2025) proposes improvements in a deliberately hypothetical way, without a validated prototype. **REMELEC aims to fill that gap** with a laboratory designed from scratch, open, low-cost, built and validated in real teaching use. It does not seek compatibility with VISIR: from VISIR it takes only the study of its limitations, as a list of requirements.
+
+## From the limitations of VISIR to the proposal
+
+| VISIR limitation | What REMELEC proposes |
+| --- | --- |
+| Cost above €40,000 (PXI chassis, NI modules, LabVIEW licence, matrix and computer) | A €1,000–1,500 station with in-house instrumentation |
+| Proprietary matrix firmware and equipment server in LabVIEW | Open firmware, server and web interface |
+| Hardware obsolescence (PXI, PCIe cards) | Off-the-shelf parts and a single microcontroller |
+| Each component fixed to some nodes and circuits of up to 8 nodes; measuring current needs jumper wires | 10 buses; any terminal to any node and current measurable between any two nodes |
+| Intermittent failures of the reed relays without diagnosis | Periodic self-test of every path of the matrix |
+| Components hard to change without dismantling the matrix | Components on the front edge of each board, in a socket or on plug-in cards |
+
+## Architecture
+
+**90 × 90 mm, 4-layer** boards, stacked with stackthrough connectors on two opposite edges and M3 standoffs.
+
+| Position | Board | Function |
+| --- | --- | --- |
+| Base | **ACQ** | The only microcontroller in the stack. 2-channel oscilloscope, voltmeter and ammeter |
+| 1 | **GEN** | 24 V input and power for the whole stack. Ethernet. Function generator and programmable power supply |
+| 2 to 8 | **C10** | Component boards: 4 terminals × 10 buses each |
+
+Each terminal connects to any of the 10 buses through a crossbar matrix of relays, driven by daisy-chained SPI drivers. Boards are identified by their position in the stack, without switches, so all C10 boards are identical. A validator in the server and in the firmware prevents short circuits between buses.
+
+## Instrumentation
+
+| Instrument | Board | Provisional target |
+| --- | --- | --- |
+| Oscilloscope | ACQ | 2 channels, ±10 V, ≥ 1 MS/s, about 100 kHz |
+| Voltmeter | ACQ | ±10 V, 24-bit ADC |
+| Ammeter | ACQ | Up to 200 mA, two ranges |
+| Function generator | GEN | 10 Vpp, ±5 V offset, up to 100 kHz |
+| Programmable power supply | GEN | 0–12 V, 150 mA |
+| Fixed rails | GEN | VA± ≈ ±12 V |
+
+All instruments are characterised against laboratory bench equipment, with their uncertainty.

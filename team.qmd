@@ -1,0 +1,29 @@
+---
+title: "Team"
+description: "Who is behind REMELEC and how to collaborate."
+toc: false
+---
+
+## Coordination
+
+::: {.draft}
+Pending: name, affiliation, short bio and links (ORCID, institutional page).
+:::
+
+[\@telmomm on GitHub](https://github.com/telmomm)
+
+## Collaborators
+
+::: {.draft}
+Pending: collaborating people and institutions, with their logos. Planned contacts: CIETI (ISEP), UNED, WebLab-Deusto and a faculty of education.
+:::
+
+## Funding
+
+::: {.draft}
+Pending: funding call and project reference.
+:::
+
+## Contact {#contact}
+
+For questions, collaboration proposals or interest in replicating a station, the most direct route is to open an [issue in the repository](https://github.com/telmomm/REMELEC/issues).

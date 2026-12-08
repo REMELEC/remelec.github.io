@@ -1,0 +1,40 @@
+---
+title: "Results"
+description: "Hardware, software, publications and teaching material of the project."
+---
+
+The project works in the open: designs, measurements and code are published in the [repository](https://github.com/telmomm/REMELEC) as they are produced.
+
+## Hardware
+
+| Board | Contents | Status |
+| --- | --- | --- |
+| [ACQ](https://github.com/telmomm/REMELEC/tree/main/hardware/acq) | Microcontroller, 2-channel oscilloscope, voltmeter and ammeter | [Draft v0.2, not routed]{.tag .in-progress} |
+| [GEN](https://github.com/telmomm/REMELEC/tree/main/hardware/gen) | Stack power, Ethernet, function generator and programmable power supply | [Draft v0.2, not routed]{.tag .in-progress} |
+| [C10](https://github.com/telmomm/REMELEC/tree/main/hardware/c10) | Component board: 4 terminals × 10 buses with a relay matrix | [Draft v0.2, not routed]{.tag .in-progress} |
+
+: {tbl-colwidths="[12,58,30]"}
+
+The projects are in KiCad 9 and will be published under the CERN-OHL-S v2 licence.
+
+## Software
+
+::: {.draft}
+There are no releases yet. The firmware, the server and the web interface will be listed here, each release with its DOI.
+:::
+
+## Publications
+
+| Publication | Contents | Status |
+| --- | --- | --- |
+| Hardware paper (HardwareX or similar) | Open design of the stack and characterisation | [Pending]{.tag} |
+| Contribution to TAEE or REV | Architecture and first results | [Pending]{.tag} |
+| Teaching paper (IEEE Transactions on Education or similar) | Evaluation in real courses | [Pending]{.tag} |
+
+: {tbl-colwidths="[38,42,20]"}
+
+## Teaching material
+
+::: {.draft}
+The lab session guides will be published here under CC BY 4.0, starting from the WP5 pilots.
+:::

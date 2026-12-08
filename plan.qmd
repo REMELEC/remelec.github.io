@@ -1,0 +1,51 @@
+---
+title: "Work plan"
+description: "Work packages, milestones and phases."
+---
+
+The project is organised in a management package and six technical work packages. WP1 to WP5 end at a milestone that decides how the work continues.
+
+![](assets/banners/remelec-work-packages.png){.wp-strip alt="Work packages WP0 to WP6"}
+
+## Work packages
+
+| Package | What it does | Milestone | Status |
+| --- | --- | --- | --- |
+| **WP0** Management | Planning, risks, deliverables, funding, partners, data and ethics | — | [Not started]{.tag} |
+| **WP1** State of the art and requirements | Review of remote electronics laboratories, limitations of VISIR, survey of teaching staff and requirements specification | G1: no equivalent open, validated and low-cost alternative exists | [Not started]{.tag} |
+| **WP2** Switching matrix and bus | Relays, C10 component board, stack bus, position-based addressing and self-test | G2: the stack builds the reference circuits with parasitics within specification | [In progress]{.tag .in-progress} |
+| **WP3** Instrumentation | ACQ and GEN boards: oscilloscope, voltmeter, ammeter, generator and power supply, and their metrological characterisation | G3: the instruments meet their specification against bench equipment | [In progress]{.tag .in-progress} |
+| **WP4** Firmware, server and interface | Firmware, API, server with bookings, web interface, circuit validator and Moodle integration | G4: the laboratory runs 24/7 for 4 weeks with several users | [Not started]{.tag} |
+| **WP5** Deployment and teaching evaluation | Lab sessions, evaluation design, ethics approval, pilots in courses and analysis | G5: learning outcomes not inferior to in-person lab sessions | [Not started]{.tag} |
+| **WP6** Open hardware and dissemination | Documentation and licences, replication at another university, industrial property and exploitation, OSHWA certification, publications and website | — | [In progress]{.tag .in-progress} |
+
+: {tbl-colwidths="[24,34,28,14]"}
+
+The tasks of each package and their estimated duration are in the [ROADMAP](https://github.com/telmomm/REMELEC/blob/main/docs/ROADMAP.md) of the repository.
+
+## Phases
+
+| Phase | Packages | Estimated duration | Ends at |
+| --- | --- | --- | --- |
+| 1 · Foundations | WP1, start of WP2 | 3 months | G1 |
+| 2 · Switching prototype | WP2 | 4 months | G2 |
+| 3 · Instrumentation | WP3, start of WP4 | 5 months | G3 |
+| 4 · Complete system | WP4 | 4 months | G4 |
+| 5 · Teaching use | WP5 | 1 academic year | G5 |
+| Cross-cutting | WP0, WP6 | Whole project | — |
+
+: {tbl-colwidths="[28,28,24,20]"}
+
+Critical path: relay (T2.1) → C10 board (T2.2) → G2 → instrumentation → G3 → firmware, server and interface → G4 → WP5 pilots. The teaching calendar sets the date of G4: the system must be stable before the semester of the pilot.
+
+## Milestones
+
+| Milestone | Criterion | If it is not met |
+| --- | --- | --- |
+| **G1** | No equivalent open, validated and low-cost alternative exists; requirements frozen | Reorient towards collaboration with the group that has it |
+| **G2** | The stack builds the reference circuits; parasitic resistance and capacitance of each path within specification | Revise the switching technology |
+| **G3** | The instruments meet their specification against bench equipment | Adjust specifications and document the limits |
+| **G4** | The laboratory runs 24/7 for 4 weeks with several concurrent users | Extend the test phase before the pilots |
+| **G5** | Learning outcomes not inferior to in-person lab sessions | Publish the result and analyse the causes |
+
+: {tbl-colwidths="[10,50,40]"}

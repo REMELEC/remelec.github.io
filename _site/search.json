@@ -1,0 +1,163 @@
+[
+  {
+    "objectID": "project.html",
+    "href": "project.html",
+    "title": "The project",
+    "section": "",
+    "text": "Analog electronics lab sessions need a bench, instruments, a timetable and staff. Remote laboratories let students build and measure real circuits from a browser, at any time, and let a university share its equipment with others.\nThe reference in the field is VISIR (Virtual Instrument Systems in Reality), developed at the Blekinge Institute of Technology and deployed at many universities, several of them in Spain. It is still the most widely used remote electronics laboratory, but it has hardly evolved since 2017. The most recent analysis of its limitations (Jacob et al., Laboratories 2025) proposes improvements in a deliberately hypothetical way, without a validated prototype. REMELEC aims to fill that gap with a laboratory designed from scratch, open, low-cost, built and validated in real teaching use. It does not seek compatibility with VISIR: from VISIR it takes only the study of its limitations, as a list of requirements."
+  },
+  {
+    "objectID": "project.html#motivation",
+    "href": "project.html#motivation",
+    "title": "The project",
+    "section": "",
+    "text": "Analog electronics lab sessions need a bench, instruments, a timetable and staff. Remote laboratories let students build and measure real circuits from a browser, at any time, and let a university share its equipment with others.\nThe reference in the field is VISIR (Virtual Instrument Systems in Reality), developed at the Blekinge Institute of Technology and deployed at many universities, several of them in Spain. It is still the most widely used remote electronics laboratory, but it has hardly evolved since 2017. The most recent analysis of its limitations (Jacob et al., Laboratories 2025) proposes improvements in a deliberately hypothetical way, without a validated prototype. REMELEC aims to fill that gap with a laboratory designed from scratch, open, low-cost, built and validated in real teaching use. It does not seek compatibility with VISIR: from VISIR it takes only the study of its limitations, as a list of requirements."
+  },
+  {
+    "objectID": "project.html#from-the-limitations-of-visir-to-the-proposal",
+    "href": "project.html#from-the-limitations-of-visir-to-the-proposal",
+    "title": "The project",
+    "section": "From the limitations of VISIR to the proposal",
+    "text": "From the limitations of VISIR to the proposal\n\n\n\n\n\n\n\nVISIR limitation\nWhat REMELEC proposes\n\n\n\n\nCost above €40,000 (PXI chassis, NI modules, LabVIEW licence, matrix and computer)\nA €1,000–1,500 station with in-house instrumentation\n\n\nProprietary matrix firmware and equipment server in LabVIEW\nOpen firmware, server and web interface\n\n\nHardware obsolescence (PXI, PCIe cards)\nOff-the-shelf parts and a single microcontroller\n\n\nEach component fixed to some nodes and circuits of up to 8 nodes; measuring current needs jumper wires\n10 buses; any terminal to any node and current measurable between any two nodes\n\n\nIntermittent failures of the reed relays without diagnosis\nPeriodic self-test of every path of the matrix\n\n\nComponents hard to change without dismantling the matrix\nComponents on the front edge of each board, in a socket or on plug-in cards"
+  },
+  {
+    "objectID": "project.html#architecture",
+    "href": "project.html#architecture",
+    "title": "The project",
+    "section": "Architecture",
+    "text": "Architecture\n100 × 100 mm, 4-layer boards, stacked with stackthrough connectors on two opposite edges and M3 standoffs.\n\n\n\n\n\n\n\n\nPosition\nBoard\nFunction\n\n\n\n\nBase\nACQ\nThe only microcontroller in the stack. 2-channel oscilloscope, voltmeter and ammeter\n\n\n1\nGEN\n24 V input and power for the whole stack. Ethernet. Function generator and programmable power supply\n\n\n2 to 8\nC10\nComponent boards: 4 terminals × 10 buses each\n\n\n\nEach terminal connects to any of the 10 buses through a crossbar matrix of relays, driven by daisy-chained SPI drivers. Boards are identified by their position in the stack, without switches, so all C10 boards are identical. A validator in the server and in the firmware prevents short circuits between buses."
+  },
+  {
+    "objectID": "project.html#instrumentation",
+    "href": "project.html#instrumentation",
+    "title": "The project",
+    "section": "Instrumentation",
+    "text": "Instrumentation\n\n\n\nInstrument\nBoard\nProvisional target\n\n\n\n\nOscilloscope\nACQ\n2 channels, ±10 V, ≥ 1 MS/s, about 100 kHz\n\n\nVoltmeter\nACQ\n±10 V, 24-bit ADC\n\n\nAmmeter\nACQ\nUp to 200 mA, two ranges\n\n\nFunction generator\nGEN\n10 Vpp, ±5 V offset, up to 100 kHz\n\n\nProgrammable power supply\nGEN\n0–12 V, 200 mA\n\n\nFixed rails\nGEN\nVA± ≈ ±12 V\n\n\n\nAll instruments are characterised against the bench equipment of the UBU Electronics Laboratory, with their uncertainty."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "REMELEC",
+    "section": "",
+    "text": "A remote electronics laboratory to learn, experiment and share.\nReal analog circuits, built and measured from the browser at any time, with open hardware that any university can replicate for a fraction of the cost of VISIR.\nThe project Repository on GitHub"
+  },
+  {
+    "objectID": "index.html#the-problem",
+    "href": "index.html#the-problem",
+    "title": "REMELEC",
+    "section": "The problem",
+    "text": "The problem\nAnalog electronics lab sessions need a bench, instruments, a timetable and staff. Remote laboratories let students build and measure real circuits from a browser and let a university share its equipment with others.\nThe reference is VISIR, the most widely used remote electronics laboratory, but it costs more than €40,000 per installation, depends on proprietary hardware and software that are becoming obsolete, and limits circuits to 8 nodes with fixed components."
+  },
+  {
+    "objectID": "index.html#what-remelec-proposes",
+    "href": "index.html#what-remelec-proposes",
+    "title": "REMELEC",
+    "section": "What REMELEC proposes",
+    "text": "What REMELEC proposes\n\n\n\n\n\nRemote access\nReal circuits built and measured from the browser, with bookings and Moodle integration.\n\n\n\n\n\n\n\nModular hardware\nA stack of 100 × 100 mm boards with 10 buses: any terminal to any node, with relay self-test.\n\n\n\n\n\n\n\nOpen education\nLab sessions for real courses, evaluated against in-person sessions and published under CC BY 4.0.\n\n\n\n\n\n\n\nOpen source\nCERN-OHL-S v2 hardware, open firmware and server, and the replication of a station at another university.\n\n\n\n\nThe goal is a complete station (acquisition, generation and four component boards) for about €1,000–1,500, with learning outcomes not inferior to in-person lab sessions."
+  },
+  {
+    "objectID": "index.html#current-status",
+    "href": "index.html#current-status",
+    "title": "REMELEC",
+    "section": "Current status",
+    "text": "Current status\n\nArchitecture decided. A stack of ACQ (oscilloscope, voltmeter and ammeter), GEN (power, Ethernet, generator and power supply) and C10 (components) boards, with a single microcontroller and position-based addressing.\nDraft v0.2 of the boards in KiCad, with schematic and placement, not routed. Next steps: the review of the state of the art and the requirements (WP1), the validation of the relay (T2.1) and contact with partners.\nSee the work plan"
+  },
+  {
+    "objectID": "team.html",
+    "href": "team.html",
+    "title": "Team",
+    "section": "",
+    "text": "Pending: name, affiliation (Electronic Technology Area, University of Burgos), short bio and links (ORCID, institutional page).\n\n@telmomm on GitHub"
+  },
+  {
+    "objectID": "team.html#coordination",
+    "href": "team.html#coordination",
+    "title": "Team",
+    "section": "",
+    "text": "Pending: name, affiliation (Electronic Technology Area, University of Burgos), short bio and links (ORCID, institutional page).\n\n@telmomm on GitHub"
+  },
+  {
+    "objectID": "team.html#collaborators",
+    "href": "team.html#collaborators",
+    "title": "Team",
+    "section": "Collaborators",
+    "text": "Collaborators\n\nPending: collaborating people and institutions, with their logos. Planned contacts: CIETI (ISEP), UNED, WebLab-Deusto and the UBU Faculty of Education."
+  },
+  {
+    "objectID": "team.html#funding",
+    "href": "team.html#funding",
+    "title": "Team",
+    "section": "Funding",
+    "text": "Funding\n\nPending: funding call and project reference."
+  },
+  {
+    "objectID": "team.html#contact",
+    "href": "team.html#contact",
+    "title": "Team",
+    "section": "Contact",
+    "text": "Contact\nFor questions, collaboration proposals or interest in replicating a station, the most direct route is to open an issue in the repository."
+  },
+  {
+    "objectID": "results.html",
+    "href": "results.html",
+    "title": "Results",
+    "section": "",
+    "text": "The project works in the open: designs, measurements and code are published in the repository as they are produced."
+  },
+  {
+    "objectID": "results.html#hardware",
+    "href": "results.html#hardware",
+    "title": "Results",
+    "section": "Hardware",
+    "text": "Hardware\n\n\n\n\n\n\n\n\nBoard\nContents\nStatus\n\n\n\n\nACQ\nMicrocontroller, 2-channel oscilloscope, voltmeter and ammeter\nDraft v0.2, not routed\n\n\nGEN\nStack power, Ethernet, function generator and programmable power supply\nDraft v0.2, not routed\n\n\nC10\nComponent board: 4 terminals × 10 buses with a relay matrix\nDraft v0.2, not routed\n\n\n\nThe projects are in KiCad 9 and will be published under the CERN-OHL-S v2 licence."
+  },
+  {
+    "objectID": "results.html#software",
+    "href": "results.html#software",
+    "title": "Results",
+    "section": "Software",
+    "text": "Software\n\nThere are no releases yet. The firmware, the server and the web interface will be listed here, each release with its DOI."
+  },
+  {
+    "objectID": "results.html#publications",
+    "href": "results.html#publications",
+    "title": "Results",
+    "section": "Publications",
+    "text": "Publications\n\n\n\n\n\n\n\n\nPublication\nContents\nStatus\n\n\n\n\nHardware paper (HardwareX or similar)\nOpen design of the stack and characterisation\nPending\n\n\nContribution to TAEE or REV\nArchitecture and first results\nPending\n\n\nTeaching paper (IEEE Transactions on Education or similar)\nEvaluation in real courses\nPending"
+  },
+  {
+    "objectID": "results.html#teaching-material",
+    "href": "results.html#teaching-material",
+    "title": "Results",
+    "section": "Teaching material",
+    "text": "Teaching material\n\nThe lab session guides will be published here under CC BY 4.0, starting from the WP5 pilots."
+  },
+  {
+    "objectID": "plan.html",
+    "href": "plan.html",
+    "title": "Work plan",
+    "section": "",
+    "text": "The project is organised in a management package and six technical work packages. WP1 to WP5 end at a milestone that decides how the work continues."
+  },
+  {
+    "objectID": "plan.html#work-packages",
+    "href": "plan.html#work-packages",
+    "title": "Work plan",
+    "section": "Work packages",
+    "text": "Work packages\n\n\n\n\n\n\n\n\n\nPackage\nWhat it does\nMilestone\nStatus\n\n\n\n\nWP0 Management\nPlanning, risks, deliverables, funding, partners, data and ethics\n—\nNot started\n\n\nWP1 State of the art and requirements\nReview of remote electronics laboratories, limitations of VISIR, survey of teaching staff and requirements specification\nG1: no equivalent open, validated and low-cost alternative exists\nNot started\n\n\nWP2 Switching matrix and bus\nRelays, C10 component board, stack bus, position-based addressing and self-test\nG2: the stack builds the reference circuits with parasitics within specification\nIn progress\n\n\nWP3 Instrumentation\nACQ and GEN boards: oscilloscope, voltmeter, ammeter, generator and power supply, and their metrological characterisation\nG3: the instruments meet their specification against bench equipment\nIn progress\n\n\nWP4 Firmware, server and interface\nFirmware, API, server with bookings, web interface, circuit validator and Moodle integration\nG4: the laboratory runs 24/7 for 4 weeks with several users\nNot started\n\n\nWP5 Deployment and teaching evaluation\nLab sessions, evaluation design, ethics approval, pilots in courses and analysis\nG5: learning outcomes not inferior to in-person lab sessions\nNot started\n\n\nWP6 Open hardware and dissemination\nDocumentation and licences, replication at another university, OSHWA certification, publications and website\n—\nIn progress\n\n\n\nThe tasks of each package and their estimated duration are in the ROADMAP of the repository."
+  },
+  {
+    "objectID": "plan.html#phases",
+    "href": "plan.html#phases",
+    "title": "Work plan",
+    "section": "Phases",
+    "text": "Phases\n\n\n\n\n\n\n\n\n\nPhase\nPackages\nEstimated duration\nEnds at\n\n\n\n\n1 · Foundations\nWP1, start of WP2\n3 months\nG1\n\n\n2 · Switching prototype\nWP2\n4 months\nG2\n\n\n3 · Instrumentation\nWP3, start of WP4\n5 months\nG3\n\n\n4 · Complete system\nWP4\n4 months\nG4\n\n\n5 · Teaching use\nWP5\n1 academic year\nG5\n\n\nCross-cutting\nWP0, WP6\nWhole project\n—\n\n\n\nCritical path: relay (T2.1) → C10 board (T2.2) → G2 → instrumentation → G3 → firmware, server and interface → G4 → WP5 pilots. The teaching calendar sets the date of G4: the system must be stable before the semester of the pilot."
+  },
+  {
+    "objectID": "plan.html#milestones",
+    "href": "plan.html#milestones",
+    "title": "Work plan",
+    "section": "Milestones",
+    "text": "Milestones\n\n\n\n\n\n\n\n\nMilestone\nCriterion\nIf it is not met\n\n\n\n\nG1\nNo equivalent open, validated and low-cost alternative exists; requirements frozen\nReorient towards collaboration with the group that has it\n\n\nG2\nThe stack builds the reference circuits; parasitic resistance and capacitance of each path within specification\nRevise the switching technology\n\n\nG3\nThe instruments meet their specification against bench equipment\nAdjust specifications and document the limits\n\n\nG4\nThe laboratory runs 24/7 for 4 weeks with several concurrent users\nExtend the test phase before the pilots\n\n\nG5\nLearning outcomes not inferior to in-person lab sessions\nPublish the result and analyse the causes"
+  }
+]

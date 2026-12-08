@@ -1,0 +1,80 @@
+---
+pagetitle: "REMELEC · An open, low-cost remote electronics laboratory"
+page-layout: full
+toc: false
+---
+
+::: {.hero style="background-image: url(assets/backgrounds/remelec-background-dark.png);"}
+![](assets/logo/remelec-logo-dark.png){fig-alt="REMELEC: Remote Electronics Laboratory" fig-align="left"}
+
+[A remote electronics laboratory to [learn]{.hl}, [experiment]{.hl} and [share]{.hl}.]{.tagline}
+
+[Real analog circuits, built and measured from the browser at any time, with open hardware that any university can replicate for a fraction of the cost of VISIR.]{.lead-text}
+
+[The project](project.qmd){.btn .btn-primary role="button"}
+[Repository on GitHub](https://github.com/telmomm/REMELEC){.btn .btn-outline-light role="button"}
+:::
+
+## The problem
+
+Analog electronics lab sessions need a bench, instruments, a timetable and staff. Remote laboratories let students build and measure real circuits from a browser and let a university share its equipment with others.
+
+The reference is **VISIR**, the most widely used remote electronics laboratory, but it costs more than €40,000 per installation, depends on proprietary hardware and software that are becoming obsolete, and limits circuits to 8 nodes with fixed components.
+
+## What REMELEC proposes
+
+::: {.grid .pillars}
+::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
+::: {.pillar}
+![](assets/icons/remote-box.png){alt=""}
+
+### Remote access
+
+Real circuits built and measured from the browser, with bookings and Moodle integration.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
+::: {.pillar}
+![](assets/icons/modular-box.png){alt=""}
+
+### Modular hardware
+
+A stack of 90 × 90 mm boards with 10 buses: any terminal to any node, with relay self-test.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
+::: {.pillar}
+![](assets/icons/education-box.png){alt=""}
+
+### Open education
+
+Lab sessions for real courses, evaluated against in-person sessions and published under CC BY 4.0.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
+::: {.pillar}
+![](assets/icons/open-box.png){alt=""}
+
+### Open source
+
+CERN-OHL-S v2 hardware, open firmware and server, and the replication of a station at another university.
+:::
+:::
+:::
+
+The goal is a complete station (acquisition, generation and four component boards) for about €1,000–1,500, with learning outcomes not inferior to in-person lab sessions.
+
+![](assets/backgrounds/remelec-divider.png){.divider alt=""}
+
+## Current status
+
+::: {.status}
+**Architecture decided.** A stack of ACQ (oscilloscope, voltmeter and ammeter), GEN (power, Ethernet, generator and power supply) and C10 (components) boards, with a single microcontroller and position-based addressing.
+
+**Draft v0.2 of the boards in KiCad**, with schematic and placement, not routed. Next steps: the review of the state of the art and the requirements (WP1), the validation of the relay (T2.1) and contact with partners.
+
+[See the work plan](plan.qmd)
+:::

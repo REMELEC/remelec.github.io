@@ -1,0 +1,49 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: assets.py
+  resources:
+    - assets/
+
+lang: en
+
+website:
+  title: "REMELEC"
+  description: "An open, low-cost remote electronics laboratory. A teaching innovation project to build, validate and publish as open hardware a remote laboratory for analog circuits."
+  site-url: https://telmomm.github.io/REMELEC/
+  repo-url: https://github.com/telmomm/REMELEC
+  favicon: assets/logo/remelec-favicon.png
+  image: assets/banners/remelec-banner-social.png
+  open-graph: true
+  page-navigation: false
+  navbar:
+    logo: assets/logo/remelec-mark.png
+    logo-alt: "REMELEC logo mark"
+    left:
+      - text: "Project"
+        href: project.qmd
+      - text: "Work plan"
+        href: plan.qmd
+      - text: "Results"
+        href: results.qmd
+      - text: "Team"
+        href: team.qmd
+    right:
+      - icon: github
+        href: https://github.com/telmomm/REMELEC
+        aria-label: "Repository on GitHub"
+  page-footer:
+    left: "REMELEC · Teaching innovation project"
+    right:
+      - text: "Repository"
+        href: https://github.com/telmomm/REMELEC
+      - text: "Contact"
+        href: team.qmd#contact
+
+format:
+  html:
+    theme: [cosmo, remelec.scss]
+    toc: true
+    toc-title: "On this page"
+    link-external-newwindow: true
+    smooth-scroll: true
